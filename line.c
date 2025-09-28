@@ -5,10 +5,17 @@
 
 
 line_t* create_line(int max_size){
-  line_t *l;
-  l = (line_t *) malloc(sizeof(line_t *));
+  line_t *l=NULL;
+  int i;
+  l = (line_t *) malloc(sizeof(line_t));
   l->nb = (int*)malloc(sizeof(int));
+  *l->nb=0;
   l->mots = (char **) malloc(max_size*sizeof(char*));
+  
+  /*for(i=0 ; i<max_size ; i++){
+  
+  *(l->mots +i) = NULL;
+  }*/
    return l;
   }
 
@@ -31,3 +38,14 @@ void print_line(line_t* line){
   
   }
 }
+
+
+void free_line(line_t* line){
+ int i;
+ for(i=0 ; i<*line->nb ; i++){
+     free(*(line->mots+i));
+ }
+ free(line->nb);
+ free(line->mots);
+ free(line); 
+ }
